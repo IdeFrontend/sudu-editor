@@ -845,9 +845,9 @@ public class EditorComponent extends View implements
             ? diffModel[lineIndex] : null;
         if (dm != null) {
           boolean isBlank = model.document.line(lineIndex).totalStrLength == 0;
-          int type = LineDiff.editedDelInsTailType(diffModel, lineIndex, isBlank);
-          if (type == 0) type = dm.type;
-          tailColor = model.caretLine == lineIndex
+          int continued = LineDiff.editedDelInsTailType(diffModel, lineIndex, isBlank);
+          int type = continued != 0 ? continued : dm.type;
+          tailColor = model.caretLine == lineIndex && continued == 0
               ? codeLineColors.currentLineDiffColor(type)
               : colors.codeDiffBg.getDiffColor(colors, type);
         } else if (model.caretLine == lineIndex) {
