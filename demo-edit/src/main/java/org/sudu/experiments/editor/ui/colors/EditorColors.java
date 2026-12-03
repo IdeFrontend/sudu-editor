@@ -1,6 +1,5 @@
 package org.sudu.experiments.editor.ui.colors;
 
-import org.sudu.experiments.diff.DiffTypes;
 import org.sudu.experiments.math.Color;
 import org.sudu.experiments.math.ColorOp;
 
@@ -65,15 +64,6 @@ public class EditorColors {
       currentLineInsertedBg = ColorOp.blend(diff.insertedColor, currentLineBg, currentLineDiffBlend);
     if (!keepEdited)
       currentLineEditedBg = ColorOp.blend(diff.editedColor, currentLineBg, currentLineDiffBlend);
-  }
-
-  public Color currentLineDiffColor(int type) {
-    return switch (type) {
-      case DiffTypes.DELETED -> currentLineDeletedBg;
-      case DiffTypes.INSERTED -> currentLineInsertedBg;
-      case DiffTypes.EDITED -> currentLineEditedBg;
-      default -> currentLineBg;
-    };
   }
 
   public static EditorColors darculaIdeaColorScheme() {

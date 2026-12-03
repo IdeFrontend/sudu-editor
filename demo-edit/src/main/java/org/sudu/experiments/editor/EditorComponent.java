@@ -848,7 +848,7 @@ public class EditorComponent extends View implements
           int type = LineDiff.editedDelInsTailType(diffModel, lineIndex, isBlank);
           if (type == 0) type = dm.type;
           tailColor = model.caretLine == lineIndex
-              ? colors.editor.currentLineDiffColor(type)
+              ? codeLineColors.currentLineDiffColor(type)
               : colors.codeDiffBg.getDiffColor(colors, type);
         } else if (model.caretLine == lineIndex) {
           tailColor = colors.editor.currentLineBg;
@@ -926,7 +926,7 @@ public class EditorComponent extends View implements
       if (model.caretLine == lineIndex || currentLineModel != null) {
         int type = currentLineModel != null ? currentLineModel.type : 0;
         V4f c = model.caretLine == lineIndex
-            ? colors.editor.currentLineDiffColor(type)
+            ? codeLineColors.currentLineDiffColor(type)
             : type != 0
                 ? colors.codeDiffBg.getDiffColor(colors, type)
                 : colors.editor.currentLineBg;

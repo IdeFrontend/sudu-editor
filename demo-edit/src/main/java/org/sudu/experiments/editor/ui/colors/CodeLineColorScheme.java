@@ -110,7 +110,10 @@ public class CodeLineColorScheme {
       case DiffTypes.DELETED -> currentLineDeletedBg;
       case DiffTypes.INSERTED -> currentLineInsertedBg;
       case DiffTypes.EDITED -> currentLineEditedBg;
-      default -> currentLineBg;
+      case DiffTypes.DEFAULT -> currentLineBg;
+      // Type 4 is a conflicting line. It shares a number with element-only EDITED2
+      // and keeps the existing diff color instead of a caret-line background.
+      default -> diff.getDiffColor(type, defaultBg);
     };
   }
 
