@@ -786,7 +786,7 @@ public class EditorComponent extends View implements
 
     drawCaret();
 
-    if (codeMapVisible && (buildCodeMapRequest || codeMap != null))
+    if (codeMapShown() && (buildCodeMapRequest || codeMap != null))
       drawCodeMap();
     layoutScrollbar();
     drawScrollBar();
