@@ -2422,11 +2422,15 @@ public class EditorComponent extends View implements
           + (diffInLength ? " docLength != diffLength" : ""));
     }
     boolean hadMap = codeMapShown();
+    int oldTextWidth = textViewWidth;
     model.diffModel = lineDiffs;
     // todo: we can improve this by adding shareble
     // diff map between LineNumberComponent and codeMapTexture
     updateLineNumbersColors();
-    if (hadMap != codeMapShown() && dpr != 0) internalLayout();
+    if (hadMap != codeMapShown() && dpr != 0) {
+      internalLayout();
+      adjustHScrollAfterTextWidthChange(oldTextWidth);
+    }
     if (LineDiff.notEmpty(lineDiffs)) {
       if (size.y > 0)
         buildDiffMap();
