@@ -89,6 +89,10 @@ public interface ThemeImport {
       Color c = imported[i];
       modified[i] = c != null && theme.modify(i, c);
     }
+    theme.refreshUnsetCurrentLineDiffColors(
+        modified[CurrentLineDeletedBackground],
+        modified[CurrentLineInsertedBackground],
+        modified[CurrentLineEditedBackground]);
 
     if (debug) {
       if (hasAlpha) {

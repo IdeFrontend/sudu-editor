@@ -46,11 +46,25 @@ public class EditorColors {
     this.currentLineBg = currentLineBg;
   }
 
-  /** Caret-row tint: 40% of the way from the diff color toward the current-line color. */
+  static final float currentLineDiffBlend = 0.4f;
+
+  /** Caret-row tint: part way from the diff color toward the current-line color. */
   public void initCurrentLineDiffDefaults(DiffColors diff) {
-    currentLineDeletedBg = ColorOp.blend(diff.deletedColor, currentLineBg, 0.4f);
-    currentLineInsertedBg = ColorOp.blend(diff.insertedColor, currentLineBg, 0.4f);
-    currentLineEditedBg = ColorOp.blend(diff.editedColor, currentLineBg, 0.4f);
+    setCurrentLineDiffDefaults(diff, false, false, false);
+  }
+
+  public void setCurrentLineDiffDefaults(
+      DiffColors diff,
+      boolean keepDeleted,
+      boolean keepInserted,
+      boolean keepEdited
+  ) {
+    if (!keepDeleted)
+      currentLineDeletedBg = ColorOp.blend(diff.deletedColor, currentLineBg, currentLineDiffBlend);
+    if (!keepInserted)
+      currentLineInsertedBg = ColorOp.blend(diff.insertedColor, currentLineBg, currentLineDiffBlend);
+    if (!keepEdited)
+      currentLineEditedBg = ColorOp.blend(diff.editedColor, currentLineBg, currentLineDiffBlend);
   }
 
   public Color currentLineDiffColor(int type) {

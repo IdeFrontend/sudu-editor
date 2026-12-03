@@ -183,6 +183,13 @@ public class EditorColorScheme {
     recomputeHoverColors();
   }
 
+  /** Rebuild caret-diff blends from the colors now in effect, keeping keys the theme set. */
+  public void refreshUnsetCurrentLineDiffColors(
+      boolean deletedSet, boolean insertedSet, boolean editedSet
+  ) {
+    editor.setCurrentLineDiffDefaults(codeDiffBg, deletedSet, insertedSet, editedSet);
+  }
+
   public CodeLineColorScheme editorCodeLineScheme() {
     return new CodeLineColorScheme(
         editor.currentLineBg,
