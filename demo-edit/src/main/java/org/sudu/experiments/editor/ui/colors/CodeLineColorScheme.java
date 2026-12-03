@@ -1,5 +1,6 @@
 package org.sudu.experiments.editor.ui.colors;
 
+import org.sudu.experiments.diff.DiffTypes;
 import org.sudu.experiments.math.Color;
 import org.sudu.experiments.parser.ParserConstants;
 import org.sudu.experiments.parser.common.Pair;
@@ -13,6 +14,9 @@ import static org.sudu.experiments.parser.ParserConstants.TokenTypes.*;
 
 public class CodeLineColorScheme {
   public final Color currentLineBg;
+  public final Color currentLineDeletedBg;
+  public final Color currentLineInsertedBg;
+  public final Color currentLineEditedBg;
   public final Color definitionBg;
   public final Color usageBg;
   public final Color selectionBg;
@@ -25,11 +29,18 @@ public class CodeLineColorScheme {
   public final DiffColors diff;
 
   public CodeLineColorScheme(
-      Color currentLineBg, Color definitionBg, Color usageBg,
+      Color currentLineBg,
+      Color currentLineDeletedBg,
+      Color currentLineInsertedBg,
+      Color currentLineEditedBg,
+      Color definitionBg, Color usageBg,
       Color selectionBg, Color highlightRangesBg, Color defaultBg,
       CodeElementColor[] codeElement, DiffColors diff
   ) {
     this.currentLineBg = currentLineBg;
+    this.currentLineDeletedBg = currentLineDeletedBg;
+    this.currentLineInsertedBg = currentLineInsertedBg;
+    this.currentLineEditedBg = currentLineEditedBg;
     this.definitionBg = definitionBg;
     this.usageBg = usageBg;
     this.selectionBg = selectionBg;
@@ -92,6 +103,15 @@ public class CodeLineColorScheme {
     ind -= SEMANTIC_LENGTH;
     if (semanticColors.size() <= ind) return codeElement[DEFAULT];
     return semanticColors.get(ind);
+  }
+
+  public Color currentLineDiffColor(int type) {
+    return switch (type) {
+      case DiffTypes.DELETED -> currentLineDeletedBg;
+      case DiffTypes.INSERTED -> currentLineInsertedBg;
+      case DiffTypes.EDITED -> currentLineEditedBg;
+      default -> currentLineBg;
+    };
   }
 
   public Color collapseWaveColor() {

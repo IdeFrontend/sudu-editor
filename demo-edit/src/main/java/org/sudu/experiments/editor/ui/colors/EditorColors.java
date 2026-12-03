@@ -1,6 +1,8 @@
 package org.sudu.experiments.editor.ui.colors;
 
+import org.sudu.experiments.diff.DiffTypes;
 import org.sudu.experiments.math.Color;
+import org.sudu.experiments.math.ColorOp;
 
 public class EditorColors {
   public Color cursor;
@@ -14,6 +16,9 @@ public class EditorColors {
   public Color scrollBarBg;
   public Color scrollBarLine;
   public Color currentLineBg;
+  public Color currentLineDeletedBg;
+  public Color currentLineInsertedBg;
+  public Color currentLineEditedBg;
 
   private EditorColors(
       Color cursor,
@@ -39,6 +44,22 @@ public class EditorColors {
     this.scrollBarBg = scrollBarBg;
     this.scrollBarLine = scrollBarLine;
     this.currentLineBg = currentLineBg;
+  }
+
+  /** Caret-row tint: 40% of the way from the diff color toward the current-line color. */
+  public void initCurrentLineDiffDefaults(DiffColors diff) {
+    currentLineDeletedBg = ColorOp.blend(diff.deletedColor, currentLineBg, 0.4f);
+    currentLineInsertedBg = ColorOp.blend(diff.insertedColor, currentLineBg, 0.4f);
+    currentLineEditedBg = ColorOp.blend(diff.editedColor, currentLineBg, 0.4f);
+  }
+
+  public Color currentLineDiffColor(int type) {
+    return switch (type) {
+      case DiffTypes.DELETED -> currentLineDeletedBg;
+      case DiffTypes.INSERTED -> currentLineInsertedBg;
+      case DiffTypes.EDITED -> currentLineEditedBg;
+      default -> currentLineBg;
+    };
   }
 
   public static EditorColors darculaIdeaColorScheme() {

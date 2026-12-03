@@ -67,7 +67,11 @@ public class EditorColorScheme {
   public static final int SyntaxCppDirective = 44;
   public static final int SyntaxDocumentation = 45;
 
-  public static final int LastIndex = SyntaxDocumentation + 1;
+  public static final int CurrentLineDeletedBackground = 46;
+  public static final int CurrentLineInsertedBackground = 47;
+  public static final int CurrentLineEditedBackground = 48;
+
+  public static final int LastIndex = CurrentLineEditedBackground + 1;
 
   public final EditorColors editor;
   public final FileTreeViewTheme fileTreeView;
@@ -175,12 +179,16 @@ public class EditorColorScheme {
     this.fileViewIcons = fileViewIcons;
     this.editorFont = editorFont;
     this.treeViewFont = treeViewFont;
+    editor.initCurrentLineDiffDefaults(codeDiffBg);
     recomputeHoverColors();
   }
 
   public CodeLineColorScheme editorCodeLineScheme() {
     return new CodeLineColorScheme(
         editor.currentLineBg,
+        editor.currentLineDeletedBg,
+        editor.currentLineInsertedBg,
+        editor.currentLineEditedBg,
         editor.definitionBg,
         editor.usageBg,
         editor.selectionBg,
@@ -192,6 +200,9 @@ public class EditorColorScheme {
   public CodeLineColorScheme treeViewCodeLineScheme() {
     return new CodeLineColorScheme(
         fileTreeView.selectedBg,
+        editor.currentLineDeletedBg,
+        editor.currentLineInsertedBg,
+        editor.currentLineEditedBg,
         editor.definitionBg,
         editor.usageBg,
         editor.selectionBg,
@@ -235,6 +246,15 @@ public class EditorColorScheme {
 
       case CurrentLineBackground ->
           editor.currentLineBg = ColorOp.blend(editor.bg, c);
+
+      case CurrentLineDeletedBackground ->
+          editor.currentLineDeletedBg = ColorOp.blend(editor.bg, c);
+
+      case CurrentLineInsertedBackground ->
+          editor.currentLineInsertedBg = ColorOp.blend(editor.bg, c);
+
+      case CurrentLineEditedBackground ->
+          editor.currentLineEditedBg = ColorOp.blend(editor.bg, c);
 
       case PanelHeaderBackground ->
         dialogItem.windowColors.windowTitleBgColor = c;
@@ -373,6 +393,9 @@ public class EditorColorScheme {
       case EditorForeground -> "EditorForeground";
       case CurrentLineBorder -> "CurrentLineBorder";
       case CurrentLineBackground -> "CurrentLineBackground";
+      case CurrentLineDeletedBackground -> "CurrentLineDeletedBackground";
+      case CurrentLineInsertedBackground -> "CurrentLineInsertedBackground";
+      case CurrentLineEditedBackground -> "CurrentLineEditedBackground";
       case DeletedRegionBackground -> "DeletedRegionBackground";
       case DeletedTextBackground -> "DeletedTextBackground";
       case InsertedRegionBackground -> "InsertedRegionBackground";
