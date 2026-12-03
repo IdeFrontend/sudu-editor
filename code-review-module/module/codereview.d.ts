@@ -90,8 +90,10 @@ export interface SideDiffView extends View, HasTheme, Focusable, IDisposable {
    * edited lines.
    *
    * The strip is drawn only when this view has a diff model. When hidden it
-   * is not drawn, takes no mouse input, and its width is returned to the
-   * text. Default is visible.
+   * is not drawn and the map itself takes no mouse input; its width is
+   * returned to the text. The vertical scroll bar still sits on that outer
+   * edge and still receives clicks when the content is taller than the
+   * viewport. Default is visible.
    */
   setCodeMapVisible(visible: boolean): void
 
@@ -239,8 +241,10 @@ export interface EditorView extends IEditorView, IDisposable {
    *
    * The strip is drawn only when the editor has a diff model, so hiding it
    * before one is set has no visible effect until then. When hidden the strip
-   * is not drawn, takes no mouse input, and its width is returned to the
-   * text. Default is visible.
+   * is not drawn and the map itself takes no mouse input; its width is
+   * returned to the text. The vertical scroll bar still sits on that outer
+   * edge and still receives clicks when the content is taller than the
+   * viewport. Default is visible.
    */
   setCodeMapVisible(visible: boolean): void
 

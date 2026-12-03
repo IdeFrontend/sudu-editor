@@ -580,8 +580,11 @@ public class EditorComponent extends View implements
    * drawn only when a diff model is set, so hiding it on an editor without one
    * has no visible effect until a diff model arrives.
    *
-   * When hidden the strip is not drawn and takes no mouse input, and the width
-   * it occupied is returned to the text. Default is visible.
+   * When hidden the strip is not drawn and the map itself takes no mouse
+   * input. The width it occupied is returned to the text. The vertical
+   * scrollbar still sits on that outer edge and still receives clicks when
+   * the document is taller than the viewport, as it does with no diff model.
+   * Default is visible.
    */
   public void setCodeMapVisible(boolean visible) {
     if (codeMapVisible == visible) return;
