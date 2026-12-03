@@ -589,17 +589,13 @@ public class EditorComponent extends View implements
   public void setCodeMapVisible(boolean visible) {
     if (codeMapVisible == visible) return;
     boolean hadStrip = codeMapShown();
+    int oldTextWidth = textViewWidth;
     codeMapVisible = visible;
     if (dpr != 0) {
       internalLayout();
       // The text column changes width only when a diff model is present.
-      // Hiding grows it and can leave hScrollPos past the new maximum, so
-      // the reclaimed width shows up as a blank gap and the thumb sits past
-      // the track. Showing shrinks it and can leave the caret under the strip.
-      if (hadStrip != codeMapShown()) {
-        setScrollPosX(hScrollPos);
-        adjustEditorHScrollToCaret();
-      }
+      if (hadStrip != codeMapShown())
+        adjustHScrollAfterTextWidthChange(oldTextWidth);
     }
     if (context != null) window().repaint();
   }
@@ -1442,6 +1438,27 @@ public class EditorComponent extends View implements
     } else if (caretVisibleY1 > editVisibleYMax - lineHeight) {
       setScrollPosY(caretVisibleY1 - editorHeight() + lineHeight);
     }
+  }
+
+  /**
+   * Clamp horizontal scroll after the text column changes width.
+   *
+   * Widening only needs the clamp: {@code hScrollPos} can sit past the new
+   * maximum, and a view scrolled away from the caret must stay there.
+   * Narrowing reveals the caret only when that shrink is what pushed it
+   * out of the viewport.
+   */
+  private void adjustHScrollAfterTextWidthChange(int oldTextWidth) {
+    int oldScroll = hScrollPos;
+    setScrollPosX(hScrollPos);
+    if (textViewWidth >= oldTextWidth) return;
+    if (caretInHorizontalViewport(oldScroll, oldTextWidth)
+        && !caretInHorizontalViewport(hScrollPos, textViewWidth))
+      adjustEditorHScrollToCaret();
+  }
+
+  private boolean caretInHorizontalViewport(int scroll, int textWidth) {
+    return caretPosX >= scroll && caretPosX < scroll + textWidth;
   }
 
   private void adjustEditorHScrollToCaret() {
