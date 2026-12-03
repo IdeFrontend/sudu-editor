@@ -585,8 +585,19 @@ public class EditorComponent extends View implements
    */
   public void setCodeMapVisible(boolean visible) {
     if (codeMapVisible == visible) return;
+    boolean hadStrip = codeMapShown();
     codeMapVisible = visible;
-    if (dpr != 0) internalLayout();
+    if (dpr != 0) {
+      internalLayout();
+      // The text column changes width only when a diff model is present.
+      // Hiding grows it and can leave hScrollPos past the new maximum, so
+      // the reclaimed width shows up as a blank gap and the thumb sits past
+      // the track. Showing shrinks it and can leave the caret under the strip.
+      if (hadStrip != codeMapShown()) {
+        setScrollPosX(hScrollPos);
+        adjustEditorHScrollToCaret();
+      }
+    }
     if (context != null) window().repaint();
   }
 
