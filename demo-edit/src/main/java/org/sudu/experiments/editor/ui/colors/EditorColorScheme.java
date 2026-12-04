@@ -221,11 +221,13 @@ public class EditorColorScheme {
   }
 
   public CodeLineColorScheme treeViewCodeLineScheme() {
+    Color selected = fileTreeView.selectedBg;
+    float blend = EditorColors.currentLineDiffBlend;
     return new CodeLineColorScheme(
-        fileTreeView.selectedBg,
-        editor.currentLineDeletedBg,
-        editor.currentLineInsertedBg,
-        editor.currentLineEditedBg,
+        selected,
+        ColorOp.blend(codeDiffBg.deletedColor, selected, blend),
+        ColorOp.blend(codeDiffBg.insertedColor, selected, blend),
+        ColorOp.blend(codeDiffBg.editedColor, selected, blend),
         editor.definitionBg,
         editor.usageBg,
         editor.selectionBg,
