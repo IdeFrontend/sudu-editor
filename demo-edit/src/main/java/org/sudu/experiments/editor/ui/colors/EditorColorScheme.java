@@ -81,6 +81,9 @@ public class EditorColorScheme {
   public final DiffColors codeDiffBg;
   public final DiffColors codeMapBg;
   public BackgroundHoverColors hoverColors;
+  private boolean currentLineDeletedExplicit;
+  private boolean currentLineInsertedExplicit;
+  private boolean currentLineEditedExplicit;
 
   private static final float defaultFontSize = 15;
   private static final float defaultMenuFontSize = 17;
@@ -190,6 +193,19 @@ public class EditorColorScheme {
     editor.setCurrentLineDiffDefaults(codeDiffBg, deletedSet, insertedSet, editedSet);
   }
 
+  public void finalizeTheme() {
+    refreshUnsetCurrentLineDiffColors(
+        currentLineDeletedExplicit,
+        currentLineInsertedExplicit,
+        currentLineEditedExplicit);
+  }
+
+  public boolean applyThemeColor(int m, Color c) {
+    boolean applied = modify(m, c);
+    finalizeTheme();
+    return applied;
+  }
+
   public CodeLineColorScheme editorCodeLineScheme() {
     return new CodeLineColorScheme(
         editor.currentLineBg,
@@ -254,14 +270,20 @@ public class EditorColorScheme {
       case CurrentLineBackground ->
           editor.currentLineBg = ColorOp.blend(editor.bg, c);
 
-      case CurrentLineDeletedBackground ->
-          editor.currentLineDeletedBg = ColorOp.blend(editor.bg, c);
+      case CurrentLineDeletedBackground -> {
+        editor.currentLineDeletedBg = ColorOp.blend(editor.bg, c);
+        currentLineDeletedExplicit = true;
+      }
 
-      case CurrentLineInsertedBackground ->
-          editor.currentLineInsertedBg = ColorOp.blend(editor.bg, c);
+      case CurrentLineInsertedBackground -> {
+        editor.currentLineInsertedBg = ColorOp.blend(editor.bg, c);
+        currentLineInsertedExplicit = true;
+      }
 
-      case CurrentLineEditedBackground ->
-          editor.currentLineEditedBg = ColorOp.blend(editor.bg, c);
+      case CurrentLineEditedBackground -> {
+        editor.currentLineEditedBg = ColorOp.blend(editor.bg, c);
+        currentLineEditedExplicit = true;
+      }
 
       case PanelHeaderBackground ->
         dialogItem.windowColors.windowTitleBgColor = c;
