@@ -929,6 +929,19 @@ public class EditorComponent extends View implements
     return codeMapShown() ? Math.min(size.x, toPx(codeMapWidthDp)) : 0;
   }
 
+  /**
+   * How much {@code shown} reduces {@link #textViewWidth}. Line-number width
+   * is not included: a mirrored editor only loses columns when the strip is
+   * wider than the left gutter.
+   */
+  private int codeMapTextInset(boolean shown) {
+    if (!shown) return 0;
+    int mapW = Math.min(size.x, toPx(codeMapWidthDp));
+    if (!mirrored) return mapW;
+    int gutter = toPx(vLineTextOffsetDp) + toPx(scrollBarWidthDp);
+    return Math.max(0, mapW - gutter);
+  }
+
   private int codeMapX() {
     return pos.x + (mirrored ? 0 : size.x - codeMapSize.x);
   }
@@ -2224,7 +2237,6 @@ public class EditorComponent extends View implements
     // give that width back. setCodeMapVisible(true) cannot repair the first
     // case, because the flag is already true and the method returns.
     boolean hadMap = codeMapShown();
-    int oldTextWidth = textViewWidth;
     Model oldModel = this.model;
     this.model = model;
     clearCompactViewModel();
@@ -2239,15 +2251,22 @@ public class EditorComponent extends View implements
     lastNotifiedCaretLine = -1;
     notifyCaretLine();
     notifyVScrollObserver();
+    // A digit-count change lays the editor out, and that layout already
+    // uses the new model, so the map inset is included. Laying out again
+    // would make the scroll adjustment treat the line-number gutter as
+    // part of the strip.
+    int digitsBefore = numDigits;
     checkLineNumbersLayout();
     if (dpr != 0 && (hadMap != codeMapShown()
         || (codeMapShown() && codeMap == null))) {
-      internalLayout();
+      if (digitsBefore == numDigits) internalLayout();
       // caretPosX still belongs to the previous model until this runs.
       // The narrowing path reads it to decide whether the strip covered
       // the caret, so it must be the new model's caret first.
       recomputeCaretPosY();
-      adjustHScrollAfterTextWidthChange(oldTextWidth);
+      adjustHScrollAfterTextWidthChange(textViewWidth
+          + codeMapTextInset(codeMapShown())
+          - codeMapTextInset(hadMap));
     }
     if (model.hasDiffModel()) {
       if (size.y > 0) buildDiffMap();
