@@ -61,4 +61,30 @@ class CurrentLineDiffColorTest {
         scheme.editor.currentLineBg,
         EditorColors.currentLineDiffBlend), scheme.editor.currentLineEditedBg);
   }
+
+  @Test
+  void applyThemeColorFinalizesCaretColors() {
+    EditorColorScheme scheme = EditorColorScheme.darkIdeaColorScheme();
+    Color oldInserted = scheme.editor.currentLineInsertedBg;
+
+    scheme.applyThemeColor(EditorColorScheme.CurrentLineBackground, new Color("#ffffff"));
+
+    assertEquals(ColorOp.blend(
+        scheme.codeDiffBg.insertedColor,
+        scheme.editor.currentLineBg,
+        EditorColors.currentLineDiffBlend), scheme.editor.currentLineInsertedBg);
+    assertNotEquals(oldInserted, scheme.editor.currentLineInsertedBg);
+
+    scheme.applyThemeColor(EditorColorScheme.CurrentLineDeletedBackground, new Color("#ff00ff"));
+    Color kept = scheme.editor.currentLineDeletedBg;
+    assertEquals(ColorOp.blend(scheme.editor.bg, new Color("#ff00ff")), kept);
+
+    scheme.applyThemeColor(EditorColorScheme.CurrentLineBackground, new Color("#00ff00"));
+
+    assertEquals(kept, scheme.editor.currentLineDeletedBg);
+    assertEquals(ColorOp.blend(
+        scheme.codeDiffBg.insertedColor,
+        scheme.editor.currentLineBg,
+        EditorColors.currentLineDiffBlend), scheme.editor.currentLineInsertedBg);
+  }
 }
