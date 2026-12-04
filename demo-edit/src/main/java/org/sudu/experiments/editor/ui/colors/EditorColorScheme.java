@@ -35,6 +35,7 @@ public class EditorColorScheme {
   public static final int CurrentLineDeletedBackground = 46;
   public static final int CurrentLineInsertedBackground = 47;
   public static final int CurrentLineEditedBackground = 48;
+  public static final int CurrentLineEdited2Background = 49;
 
   // editor diff
   public static final int DeletedRegionBackground = 15;
@@ -71,7 +72,7 @@ public class EditorColorScheme {
   public static final int SyntaxDocumentation = 45;
 
 
-  public static final int LastIndex = CurrentLineEditedBackground + 1;
+  public static final int LastIndex = CurrentLineEdited2Background + 1;
 
   public final EditorColors editor;
   public final FileTreeViewTheme fileTreeView;
@@ -183,6 +184,8 @@ public class EditorColorScheme {
     this.editorFont = editorFont;
     this.treeViewFont = treeViewFont;
     editor.setCurrentLineDiffDefaults(codeDiffBg, false, false, false);
+    editor.currentLineEdited2Bg = ColorOp.blend(
+        codeDiffBg.editedColor2, editor.currentLineBg, EditorColors.currentLineDiffBlend);
     recomputeHoverColors();
   }
 
@@ -212,6 +215,7 @@ public class EditorColorScheme {
         editor.currentLineDeletedBg,
         editor.currentLineInsertedBg,
         editor.currentLineEditedBg,
+        editor.currentLineEdited2Bg,
         editor.definitionBg,
         editor.usageBg,
         editor.selectionBg,
@@ -228,6 +232,7 @@ public class EditorColorScheme {
         ColorOp.blend(codeDiffBg.deletedColor, selected, blend),
         ColorOp.blend(codeDiffBg.insertedColor, selected, blend),
         ColorOp.blend(codeDiffBg.editedColor, selected, blend),
+        ColorOp.blend(codeDiffBg.editedColor2, selected, blend),
         editor.definitionBg,
         editor.usageBg,
         editor.selectionBg,
@@ -427,6 +432,7 @@ public class EditorColorScheme {
       case CurrentLineDeletedBackground -> "CurrentLineDeletedBackground";
       case CurrentLineInsertedBackground -> "CurrentLineInsertedBackground";
       case CurrentLineEditedBackground -> "CurrentLineEditedBackground";
+      case CurrentLineEdited2Background -> "CurrentLineEdited2Background";
       case DeletedRegionBackground -> "DeletedRegionBackground";
       case DeletedTextBackground -> "DeletedTextBackground";
       case InsertedRegionBackground -> "InsertedRegionBackground";

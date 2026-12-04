@@ -17,6 +17,7 @@ public class CodeLineColorScheme {
   public final Color currentLineDeletedBg;
   public final Color currentLineInsertedBg;
   public final Color currentLineEditedBg;
+  public final Color currentLineEdited2Bg;
   public final Color definitionBg;
   public final Color usageBg;
   public final Color selectionBg;
@@ -33,6 +34,7 @@ public class CodeLineColorScheme {
       Color currentLineDeletedBg,
       Color currentLineInsertedBg,
       Color currentLineEditedBg,
+      Color currentLineEdited2Bg,
       Color definitionBg, Color usageBg,
       Color selectionBg, Color highlightRangesBg, Color defaultBg,
       CodeElementColor[] codeElement, DiffColors diff
@@ -41,6 +43,7 @@ public class CodeLineColorScheme {
     this.currentLineDeletedBg = currentLineDeletedBg;
     this.currentLineInsertedBg = currentLineInsertedBg;
     this.currentLineEditedBg = currentLineEditedBg;
+    this.currentLineEdited2Bg = currentLineEdited2Bg;
     this.definitionBg = definitionBg;
     this.usageBg = usageBg;
     this.selectionBg = selectionBg;

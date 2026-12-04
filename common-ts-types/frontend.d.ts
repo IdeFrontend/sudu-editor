@@ -289,7 +289,8 @@ export const enum ThemeColor {
 
   CurrentLineDeletedBackground,
   CurrentLineInsertedBackground,
-  CurrentLineEditedBackground
+  CurrentLineEditedBackground,
+  CurrentLineEdited2Background
 }
 
 export type BaseTheme = 'dark' | 'light' | 'darcula';

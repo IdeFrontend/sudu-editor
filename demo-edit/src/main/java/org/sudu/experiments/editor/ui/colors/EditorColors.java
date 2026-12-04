@@ -18,6 +18,7 @@ public class EditorColors {
   public Color currentLineDeletedBg;
   public Color currentLineInsertedBg;
   public Color currentLineEditedBg;
+  public Color currentLineEdited2Bg;
 
   private EditorColors(
       Color cursor,
