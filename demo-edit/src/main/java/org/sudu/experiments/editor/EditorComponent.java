@@ -2219,6 +2219,12 @@ public class EditorComponent extends View implements
     // todo: remove model.clearUsages() from  onNewModel
     onNewModel();
 
+    // codeMapShown() follows the model. Capture it before the swap: a model
+    // that already has a diff must inset the text, and dropping a diff must
+    // give that width back. setCodeMapVisible(true) cannot repair the first
+    // case, because the flag is already true and the method returns.
+    boolean hadMap = codeMapShown();
+    int oldTextWidth = textViewWidth;
     Model oldModel = this.model;
     this.model = model;
     clearCompactViewModel();
@@ -2234,6 +2240,16 @@ public class EditorComponent extends View implements
     notifyCaretLine();
     notifyVScrollObserver();
     checkLineNumbersLayout();
+    if (dpr != 0 && (hadMap != codeMapShown()
+        || (codeMapShown() && codeMap == null))) {
+      internalLayout();
+      adjustHScrollAfterTextWidthChange(oldTextWidth);
+    }
+    if (model.hasDiffModel()) {
+      if (size.y > 0) buildDiffMap();
+    } else {
+      clearCodeMap();
+    }
   }
 
   private boolean editsBlocked() {
