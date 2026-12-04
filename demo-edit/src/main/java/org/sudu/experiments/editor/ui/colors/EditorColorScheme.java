@@ -32,6 +32,9 @@ public class EditorColorScheme {
   public static final int EditorForeground = 12;
   public static final int CurrentLineBorder = 13;
   public static final int CurrentLineBackground = 14;
+  public static final int CurrentLineDeletedBackground = 46;
+  public static final int CurrentLineInsertedBackground = 47;
+  public static final int CurrentLineEditedBackground = 48;
 
   // editor diff
   public static final int DeletedRegionBackground = 15;
@@ -67,9 +70,6 @@ public class EditorColorScheme {
   public static final int SyntaxCppDirective = 44;
   public static final int SyntaxDocumentation = 45;
 
-  public static final int CurrentLineDeletedBackground = 46;
-  public static final int CurrentLineInsertedBackground = 47;
-  public static final int CurrentLineEditedBackground = 48;
 
   public static final int LastIndex = CurrentLineEditedBackground + 1;
 
