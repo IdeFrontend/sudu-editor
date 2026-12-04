@@ -1875,7 +1875,7 @@ public class EditorComponent extends View implements
   }
 
   private int hitTestFindDiff(V2i mousePos) {
-    return !codeMapVisible || codeMap == null || model.diffModel == null
+    return !codeMapShown() || codeMap == null
         || codeMapViewToDoc == null ? -1 :
         DiffImage.findDiff(
             mousePos, codeMapX(), codeMapY(), codeMapSize,
