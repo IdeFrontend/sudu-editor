@@ -47,11 +47,6 @@ public class EditorColors {
 
   static final float currentLineDiffBlend = 0.4f;
 
-  /** Caret-row tint: part way from the diff color toward the current-line color. */
-  public void initCurrentLineDiffDefaults(DiffColors diff) {
-    setCurrentLineDiffDefaults(diff, false, false, false);
-  }
-
   public void setCurrentLineDiffDefaults(
       DiffColors diff,
       boolean keepDeleted,

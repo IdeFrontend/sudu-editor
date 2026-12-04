@@ -182,7 +182,7 @@ public class EditorColorScheme {
     this.fileViewIcons = fileViewIcons;
     this.editorFont = editorFont;
     this.treeViewFont = treeViewFont;
-    editor.initCurrentLineDiffDefaults(codeDiffBg);
+    editor.setCurrentLineDiffDefaults(codeDiffBg, false, false, false);
     recomputeHoverColors();
   }
 
