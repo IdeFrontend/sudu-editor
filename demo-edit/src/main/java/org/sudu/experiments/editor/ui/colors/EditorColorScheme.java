@@ -85,6 +85,7 @@ public class EditorColorScheme {
   private boolean currentLineDeletedExplicit;
   private boolean currentLineInsertedExplicit;
   private boolean currentLineEditedExplicit;
+  private boolean currentLineEdited2Explicit;
 
   private static final float defaultFontSize = 15;
   private static final float defaultMenuFontSize = 17;
@@ -183,24 +184,23 @@ public class EditorColorScheme {
     this.fileViewIcons = fileViewIcons;
     this.editorFont = editorFont;
     this.treeViewFont = treeViewFont;
-    editor.setCurrentLineDiffDefaults(codeDiffBg, false, false, false);
-    editor.currentLineEdited2Bg = ColorOp.blend(
-        codeDiffBg.editedColor2, editor.currentLineBg, EditorColors.currentLineDiffBlend);
+    editor.setCurrentLineDiffDefaults(codeDiffBg, false, false, false, false);
     recomputeHoverColors();
   }
 
   /** Rebuild caret-diff blends from the colors now in effect, keeping keys the theme set. */
   public void refreshUnsetCurrentLineDiffColors(
-      boolean deletedSet, boolean insertedSet, boolean editedSet
+      boolean deletedSet, boolean insertedSet, boolean editedSet, boolean edited2Set
   ) {
-    editor.setCurrentLineDiffDefaults(codeDiffBg, deletedSet, insertedSet, editedSet);
+    editor.setCurrentLineDiffDefaults(codeDiffBg, deletedSet, insertedSet, editedSet, edited2Set);
   }
 
   public void finalizeTheme() {
     refreshUnsetCurrentLineDiffColors(
         currentLineDeletedExplicit,
         currentLineInsertedExplicit,
-        currentLineEditedExplicit);
+        currentLineEditedExplicit,
+        currentLineEdited2Explicit);
   }
 
   public boolean applyThemeColor(int m, Color c) {
@@ -290,6 +290,11 @@ public class EditorColorScheme {
       case CurrentLineEditedBackground -> {
         editor.currentLineEditedBg = ColorOp.blend(editor.bg, c);
         currentLineEditedExplicit = true;
+      }
+
+      case CurrentLineEdited2Background -> {
+        editor.currentLineEdited2Bg = ColorOp.blend(editor.bg, c);
+        currentLineEdited2Explicit = true;
       }
 
       case PanelHeaderBackground ->

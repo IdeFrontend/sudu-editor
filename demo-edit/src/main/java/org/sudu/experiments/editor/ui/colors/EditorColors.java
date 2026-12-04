@@ -52,7 +52,8 @@ public class EditorColors {
       DiffColors diff,
       boolean keepDeleted,
       boolean keepInserted,
-      boolean keepEdited
+      boolean keepEdited,
+      boolean keepEdited2
   ) {
     if (!keepDeleted)
       currentLineDeletedBg = ColorOp.blend(diff.deletedColor, currentLineBg, currentLineDiffBlend);
@@ -60,6 +61,8 @@ public class EditorColors {
       currentLineInsertedBg = ColorOp.blend(diff.insertedColor, currentLineBg, currentLineDiffBlend);
     if (!keepEdited)
       currentLineEditedBg = ColorOp.blend(diff.editedColor, currentLineBg, currentLineDiffBlend);
+    if (!keepEdited2)
+      currentLineEdited2Bg = ColorOp.blend(diff.editedColor2, currentLineBg, currentLineDiffBlend);
   }
 
   public static EditorColors darculaIdeaColorScheme() {

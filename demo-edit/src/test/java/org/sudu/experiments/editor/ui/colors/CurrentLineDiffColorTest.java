@@ -30,7 +30,7 @@ class CurrentLineDiffColorTest {
     scheme.editor.currentLineBg = caret;
     DiffColors diff = new DiffColors(region, region, region, region);
 
-    scheme.editor.setCurrentLineDiffDefaults(diff, false, false, false);
+    scheme.editor.setCurrentLineDiffDefaults(diff, false, false, false, false);
 
     Color expected = ColorOp.blend(region, caret, EditorColors.currentLineDiffBlend);
     assertEquals(0.4f, EditorColors.currentLineDiffBlend);
@@ -47,7 +47,7 @@ class CurrentLineDiffColorTest {
     Color oldInserted = scheme.editor.currentLineInsertedBg;
 
     scheme.modify(EditorColorScheme.CurrentLineBackground, new Color("#ffffff"));
-    scheme.refreshUnsetCurrentLineDiffColors(true, false, false);
+    scheme.refreshUnsetCurrentLineDiffColors(true, false, false, false);
 
     assertEquals(kept, scheme.editor.currentLineDeletedBg);
     Color rebuilt = ColorOp.blend(
@@ -79,9 +79,14 @@ class CurrentLineDiffColorTest {
     Color kept = scheme.editor.currentLineDeletedBg;
     assertEquals(ColorOp.blend(scheme.editor.bg, new Color("#ff00ff")), kept);
 
+    scheme.applyThemeColor(EditorColorScheme.CurrentLineEdited2Background, new Color("#0000ff"));
+    Color keptEdited2 = scheme.editor.currentLineEdited2Bg;
+    assertEquals(ColorOp.blend(scheme.editor.bg, new Color("#0000ff")), keptEdited2);
+
     scheme.applyThemeColor(EditorColorScheme.CurrentLineBackground, new Color("#00ff00"));
 
     assertEquals(kept, scheme.editor.currentLineDeletedBg);
+    assertEquals(keptEdited2, scheme.editor.currentLineEdited2Bg);
     assertEquals(ColorOp.blend(
         scheme.codeDiffBg.insertedColor,
         scheme.editor.currentLineBg,
