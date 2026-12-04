@@ -2243,6 +2243,10 @@ public class EditorComponent extends View implements
     if (dpr != 0 && (hadMap != codeMapShown()
         || (codeMapShown() && codeMap == null))) {
       internalLayout();
+      // caretPosX still belongs to the previous model until this runs.
+      // The narrowing path reads it to decide whether the strip covered
+      // the caret, so it must be the new model's caret first.
+      recomputeCaretPosY();
       adjustHScrollAfterTextWidthChange(oldTextWidth);
     }
     if (model.hasDiffModel()) {
