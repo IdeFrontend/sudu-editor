@@ -33,7 +33,9 @@ public interface JsEditorPane extends JSObject {
    * drag, goto definition/declaration, {@link JsIEditorView#setPosition} and
    * {@link #setCaretPos}.
    *
-   * Column-only moves within one line are not reported.
+   * Column-only moves within one line are not reported, except the first
+   * move after the listener is installed: that one is reported even when the
+   * line stays the same.
    */
   @JSFunctor
   interface CaretListener extends JSObject {
@@ -45,11 +47,18 @@ public interface JsEditorPane extends JSObject {
 
   /**
    * Moves the caret to {@code pos} and collapses the selection there.
-   * Line and column are 1-based, matching {@link JsPosition}.
+   * Line and column are 1-based document coordinates, matching {@link JsPosition}.
    *
-   * Scrolls the caret into view when it lies outside the viewport. The
-   * vertical scroll listener fires only when the scroll position changes, and
-   * the caret listener fires only when the line changes.
+   * Scrolls when the caret is outside the viewport or in its top or bottom
+   * line. The vertical scroll listener fires only when the scroll position
+   * changes.
+   *
+   * The caret listener fires when the line changes. The first call after
+   * {@link #setCaretListener} also fires when the line stays the same.
+   *
+   * The caret and selection live on this view's text model, so every pane of
+   * that document shares them. This call repaints only this view. Scroll
+   * position and the canvas stay on each view.
    */
   void setCaretPos(JsPosition pos);
 
