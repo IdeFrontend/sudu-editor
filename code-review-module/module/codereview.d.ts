@@ -274,10 +274,14 @@ export interface EditorPane {
    * call — do not mutate it afterward. JS bridges copy on call, so mutating
    * the JS array afterward is a no-op.
    *
-   * Writes the ranges onto the model. {@link selectNextRange} and
-   * {@link selectPrevRange} mutate that model too, so every view bound to it
-   * shares highlights, caret and selection. Scroll position and the canvas
-   * stay on each view.
+   * Writes the ranges onto this view's text model: the editor document, or
+   * the left or right document of a side diff. Panes that show that same
+   * text model share the highlights. {@link selectNextRange} and
+   * {@link selectPrevRange} move the caret and selection on that text model
+   * too.
+   *
+   * Scroll position and the canvas stay on each view, so each pane that
+   * should show the change has to be called itself.
    */
   highlightRanges(ranges: IRange[] | null): void
 
@@ -287,8 +291,9 @@ export interface EditorPane {
    * clamped position changes, so a reveal that leaves the position unchanged
    * does not move a pane synced from that listener. No-op if none.
    *
-   * Moves the caret and selection on the model, shared with every view bound
-   * to that model.
+   * Moves the caret and selection on this view's text model. Panes that show
+   * that same document share them. Scroll position and the canvas stay on
+   * each view.
    */
   selectNextRange(): void
 
@@ -299,8 +304,9 @@ export interface EditorPane {
    * unchanged does not move a pane synced from that listener. A caret inside
    * a match skips that match. No-op if none.
    *
-   * Moves the caret and selection on the model, shared with every view bound
-   * to that model.
+   * Moves the caret and selection on this view's text model. Panes that show
+   * that same document share them. Scroll position and the canvas stay on
+   * each view.
    */
   selectPrevRange(): void
 }
