@@ -214,7 +214,20 @@ export interface EditorPane {
   /** Number of whole lines that fit into the viewport. */
   getViewportRows(): number
 
-  /** Document line count. */
+  /**
+   * Number of lines in the laid-out view, the lines the scrollbar covers.
+   *
+   * Without diff alignment this is the document length. A side diff aligns
+   * the two documents, and once diff ranges are applied the count is the
+   * padded view length: the sum of `max(lenL, lenR)` over those ranges. On
+   * the shorter side that is larger than the document. Before the ranges are
+   * applied the mapping is still identity, so the two counts match.
+   *
+   * {@link setCaretPos} uses document lines and clamps to the document, so a
+   * line taken from `1` through this count can fall past the last document
+   * line on the short side. Scroll math of this count times
+   * {@link getLineHeight} matches {@link getMaxVScrollPos}.
+   */
   getNumLines(): number
 
   /** Largest value accepted by {@link setVScrollPos}, in device pixels. */
