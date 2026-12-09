@@ -117,7 +117,7 @@ public interface JsEditorPane extends JSObject {
   int getViewportRows();
 
   /**
-   * Number of lines in the laid-out view, the lines the scrollbar covers.
+   * Number of lines in the laid-out view.
    *
    * Without diff alignment this is the document length. A side diff aligns
    * the two documents, and once diff ranges are applied the count is the
@@ -127,8 +127,14 @@ public interface JsEditorPane extends JSObject {
    *
    * {@link #setCaretPos} uses document lines and clamps to the document, so a
    * line taken from this count can fall past the last document line on the
-   * short side. Scroll math of this count times {@link #getLineHeight}
-   * matches {@link #getMaxVScrollPos}.
+   * short side.
+   *
+   * The scrollbar track is this count plus five blank lines under the text.
+   * {@link #getMaxVScrollPos} is
+   * {@code max(0, (getNumLines() + 5) * getLineHeight() - getEditorHeight())},
+   * and it is 0 when that track fits in the viewport. Use
+   * {@link #getMaxVScrollPos} as the scroll limit. {@code getNumLines() * getLineHeight()}
+   * is neither that limit nor the full track.
    */
   int getNumLines();
 
