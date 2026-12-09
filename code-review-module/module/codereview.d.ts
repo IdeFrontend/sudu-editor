@@ -297,9 +297,11 @@ export interface EditorPane {
    * clamped position changes, so a reveal that leaves the position unchanged
    * does not move a pane synced from that listener. No-op if none.
    *
-   * Moves the caret and selection on this view's text model. Panes that show
-   * that same document share them. Scroll position and the canvas stay on
-   * each view.
+   * Moves the caret and selection on this view's text model and repaints only
+   * this view. Panes that show that same document share the caret, so call
+   * this once: a second call on another pane of that document steps the caret
+   * again. To show the same caret there, set that pane's scroll and call
+   * {@link highlightRanges} on it so its canvas repaints.
    */
   selectNextRange(): void
 
@@ -310,9 +312,11 @@ export interface EditorPane {
    * unchanged does not move a pane synced from that listener. A caret inside
    * a match skips that match. No-op if none.
    *
-   * Moves the caret and selection on this view's text model. Panes that show
-   * that same document share them. Scroll position and the canvas stay on
-   * each view.
+   * Moves the caret and selection on this view's text model and repaints only
+   * this view. Panes that show that same document share the caret, so call
+   * this once: a second call on another pane of that document steps the caret
+   * again. To show the same caret there, set that pane's scroll and call
+   * {@link highlightRanges} on it so its canvas repaints.
    */
   selectPrevRange(): void
 }
