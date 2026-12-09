@@ -300,8 +300,13 @@ export interface EditorPane {
    * Moves the caret and selection on this view's text model and repaints only
    * this view. Panes that show that same document share the caret, so call
    * this once: a second call on another pane of that document steps the caret
-   * again. To show the same caret there, set that pane's scroll and call
-   * {@link highlightRanges} on it so its canvas repaints.
+   * again.
+   *
+   * The reveal is centered. To show it on another pane of that document, copy
+   * this view's {@link getVScrollPos} into that pane with {@link setVScrollPos}.
+   * That repaints only when the position changes, so also call
+   * {@link highlightRanges} on that pane with the same ranges. An empty array
+   * or `null` clears the highlights on every pane of the document.
    */
   selectNextRange(): void
 
@@ -315,8 +320,13 @@ export interface EditorPane {
    * Moves the caret and selection on this view's text model and repaints only
    * this view. Panes that show that same document share the caret, so call
    * this once: a second call on another pane of that document steps the caret
-   * again. To show the same caret there, set that pane's scroll and call
-   * {@link highlightRanges} on it so its canvas repaints.
+   * again.
+   *
+   * The reveal is centered. To show it on another pane of that document, copy
+   * this view's {@link getVScrollPos} into that pane with {@link setVScrollPos}.
+   * That repaints only when the position changes, so also call
+   * {@link highlightRanges} on that pane with the same ranges. An empty array
+   * or `null` clears the highlights on every pane of the document.
    */
   selectPrevRange(): void
 }
